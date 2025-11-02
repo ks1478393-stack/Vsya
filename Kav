@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kavya ❤️ Vasu — Cute Surprise</title>
+<style>
+  :root{
+    --pink:#ffd1e6;
+    --soft-pink:#ffb6d5;
+    --pastel-blue:#dfefff;
+    --pastel-yellow:#fff1c6;
+    --accent:#ff6fa3;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: 0 6px 18px rgba(0,0,0,0.12);
+    font-family: 'Segoe UI', system-ui, -apple-system, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--pastel-blue) 50%, var(--pastel-yellow) 100%);
+    overflow-x:hidden;
+    color:#333;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+  }
+
+  .card{
+    width:960px;
+    max-width:98%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* header */
+  .top{
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .kawaii{
+    width:128px;
+    height:128px;
+    flex:0 0 128px;
+  }
+  h1{
+    margin:0;
+    font-size:28px;
+    letter-spacing:0.6px;
+  }
+  .sub{
+    color:#666;
+    margin-top:6px;
+    font-size:14px;
+  }
+
+  /* buttons row */
+  .controls{
+    margin-top:16px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.6);
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);
+    transition:transform .18s ease, box-shadow .18s;
+    font-weight:600;
+  }
+  .btn:active{transform:translateY(2px)}
+  .btn.accent{
+    background:linear-gradient(90deg,var(--accent),#ffa0c6);
+    color:white;
+    border:none;
+  }
+
+  /* big interactive area */
+  .main{
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap:20px;
+    margin-top:18px;
+  }
+
+  /* left: notes + slideshow */
+  .left{
+    background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.65));
+    border-radius:14px;
+    padding:16px;
+    min-height:360px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .message-grid{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .note{
+    flex:1 1 140px;
+    min-width:140px;
+    background:linear-gradient(180deg,#fff,#fff4);
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+  }
+  .note p{margin:0; font-weight:600}
+  .note .hidden{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px;
+    font-size:14px;
+    color:#9b2b5a;
+    opacity:0;
+    transform:translateY(10px);
+    transition:all .5s cubic-bezier(.2,.9,.3,1);
+  }
+  .note.revealed .hidden{opacity:1; transform:none}
+  .note .cover{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.6));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:14px;
+    transition:opacity .4s;
+  }
+  .note.revealed .cover{opacity:0}
+
+  /* slideshow */
+  .slideshow{
+    margin-top:14px;
+    border-radius:12px;
+    overflow:hidden;
+    background:linear-gradient(180deg,#fff,#fff0);
+    padding:8px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .slide{
+    flex:1;
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+    min-height:180px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#fff,#ffeef8);
+  }
+  .slide img{width:100%; height:100%; object-fit:cover; display:block}
+
+  .slide-controls{
+    display:flex;
+    gap:8px;
+    margin-left:8px;
+  }
+
+  /* right column - big love note */
+  .right{
+    background:linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+    border-radius:12px;
+    padding:16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  .big-note{
+    width:100%;
+    background:linear-gradient(180deg,#fff, #fff7);
+    padding:16px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .typewriter{
+    font-family: "Courier New", monospace;
+    font-size:15px;
+    min-height:54px;
+    white-space:pre-wrap;
+  }
+  .name-banner{
+    margin-top:8px;
+    font-weight:800;
+    font-size:20px;
+    color:#b4216f;
+  }
+
+  /* floating hearts */
+  .hearts, .sparkles{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+
+  /* footer small */
+  .footer{
+    margin-top:14px;
+    text-align:center;
+    font-size:12px;
+    color:#6b475a;
+  }
+
+  /* small responsive */
+  @media (max-width:900px){
+    .main{grid-template-columns:1fr}
+    .kawaii{display:none}
+  }
+
+  /* tiny sparkle */
+  .spark{
+    width:6px;height:6px;border-radius:50%;
+    position:absolute;opacity:.9;
+    animation:twinkle 2s linear infinite;
+    background:rgba(255,255,255,.9);
+    box-shadow:0 0 8px rgba(255,255,255,0.85);
+  }
+  @keyframes twinkle{
+    0%{transform:scale(.6);opacity:.6}
+    50%{transform:scale(1.6);opacity:1}
+    100%{transform:scale(.6);opacity:.6}
+  }
+
+  /* cute cursor */
+  .btn:after{
+    content:"";
+    display:inline-block;
+    width:0;height:0;
+  }
+
+  /* confetti canvas */
+  #confettiCanvas{
+    position:fixed;
+    left:0;top:0;
+    width:100%;height:100%;
+    pointer-events:none;
+  }
+
+</style>
+</head>
+<body>
+<div class="card" role="main" aria-label="Kavya and Vasu surprise">
+  <div class="top">
+    <div class="kawaii" aria-hidden="true">
+      <!-- Cute kawaii cat svg (original) -->
+      <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff"/>
+            <stop offset="1" stop-color="#ffd1e6"/>
+          </linearGradient>
+        </defs>
+        <rect rx="18" width="120" height="120" fill="url(#g1)"/>
+        <g transform="translate(12,12)" fill="#fff">
+          <ellipse cx="48" cy="44" rx="34" ry="30" fill="#fff" stroke="#ffd1e6" stroke-width="2"/>
+          <circle cx="34" cy="36" r="4" fill="#333"/>
+          <circle cx="62" cy="36" r="4" fill="#333"/>
+          <path d="M40,52 q8,6 16,0" stroke="#ff98b7" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- bow -->
+        <g transform="translate(70,14)">
+          <circle cx="8" cy="8" r="4" fill="#ff6fa3"/>
+          <ellipse cx="2" cy="8" rx="6" ry="4" fill="#ff9cc2" transform="rotate(-30 2 8)"/>
+          <ellipse cx="14" cy="8" rx="6" ry="4" fill="#ff9cc2" transform="rotate(30 14 8)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <h1>Kavya ❤️ Vasu</h1>
+      <div class="sub">A cute little place I made just for you — full of tiny surprises 💌</div>
+      <div class="controls" style="margin-top:10px;">
+        <button class="btn accent" id="revealAll">Reveal All Notes</button>
+        <button class="btn" id="surpriseBtn">Surprise!</button>
+        <button class="btn" id="playMusic">Play Music</button>
+        <button class="btn" id="pauseMusic">Pause</button>
+        <button class="btn" id="toggleHearts">Toggle Hearts</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="left">
+      <div class="message-grid" id="notes">
+        <!-- clickable notes -->
+        <div class="note" data-msg="The first time I saw you, my world went pink.">
+          <div class="cover">Click to open 💌</div>
+          <div class="hidden">The first time I saw you, my world went pink.</div>
+        </div>
+
+        <div class="note" data-msg="You make even rainy days feel like sunshine.">
+          <div class="cover">Click to open ☀️</div>
+          <div class="hidden">You make even rainy days feel like sunshine.</div>
+        </div>
+
+        <div class="note" data-msg="Promise: I'll always steal fries and your hoodie.">
+          <div class="cover">Click to open 😋</div>
+          <div class="hidden">Promise: I'll always steal fries and your hoodie.</div>
+        </div>
+
+        <div class="note" data-msg="I love how your laugh sounds — and how you laugh at mine.">
+          <div class="cover">Click to open 😂</div>
+          <div class="hidden">I love how your laugh sounds — and how you laugh at mine.</div>
+        </div>
+      </div>
+
+      <div class="slideshow" aria-hidden="false">
+        <div class="slide" id="slideFrame">
+          <!-- default sample image; replace src with your own -->
+          <img id="slideImg" src="https://via.placeholder.com/600x360.png?text=Kavya+%26+Vasu" alt="Kavya and Vasu photo"/>
+        </div>
+        <div class="slide-controls">
+          <button class="btn" id="prev">◀</button>
+          <button class="btn" id="next">▶</button>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="right">
+      <div class="big-note">
+        <div class="typewriter" id="typewriter"></div>
+        <div class="name-banner">Kavya ❤️ Vasu — forever</div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="btn accent" id="writeMsg">Write a New Note</button>
+        <button class="btn" id="downloadBtn">Save as Image</button>
+      </div>
+
+      <div class="footer">Tip: Click the little notes to reveal hidden messages. Try the Surprise button ✨</div>
+    </aside>
+  </div>
+
+  <div class="hearts" id="heartsArea" aria-hidden="true"></div>
+  <div class="sparkles" id="sparklesArea" aria-hidden="true"></div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- audio (change src to your mp3 link or local file) -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="background-music.mp3" type="audio/mpeg">
+  <!-- If you want to use an online MP3, replace the src above with the URL -->
+</audio>
+
+<script>
+  // ========== NOTES REVEAL ==========
+  const notes = document.querySelectorAll('.note');
+  notes.forEach(n=>{
+    n.addEventListener('click', ()=>{
+      n.classList.toggle('revealed');
+      // small pop
+      n.animate([{transform:'scale(1)'},{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:220});
+    });
+  });
+
+  document.getElementById('revealAll').addEventListener('click', ()=>{
+    notes.forEach(n=>n.classList.add('revealed'));
+  });
+
+  // ========== TYPEWRITER TEXT ==========
+  const lines = [
+    "Hey Vasu —",
+    "You are my favorite hello and my hardest goodbye.",
+    "Thank you for being you. — Kavya 💖",
+  ];
+  let tw = document.getElementById('typewriter');
+  let iLine=0, iChar=0;
+  function typeLoop(){
+    if(iLine >= lines.length) return;
+    let line = lines[iLine];
+    tw.textContent = line.slice(0,iChar) + (iChar%2===0 ? '|' : '');
+    iChar++;
+    if(iChar > line.length+6){
+      iLine++; iChar=0;
+      setTimeout(typeLoop, 800);
+    } else {
+      setTimeout(typeLoop, 80);
+    }
+  }
+  typeLoop();
+
+  // ========== SLIDESHOW ==========
+  const slideImg = document.getElementById('slideImg');
+  // sample images array - replace with your own URLs or local paths
+  const images = [
+    "https://via.placeholder.com/600x360.png?text=Our+First+Photo",
+    "https://via.placeholder.com/600x360.png?text=Happy+Day",
+    "https://via.placeholder.com/600x360.png?text=Love+You",
+  ];
+  let idx = 0;
+  document.getElementById('next').addEventListener('click', ()=>{
+    idx = (idx+1) % images.length;
+    slideImg.src = images[idx];
+  });
+  document.getElementById('prev').addEventListener('click', ()=>{
+    idx = (idx-1+images.length) % images.length;
+    slideImg.src = images[idx];
+  });
+
+  // autoplay slideshow every 6s
+  setInterval(()=>{ idx = (idx+1) % images.length; slideImg.src = images[idx]; }, 6000);
+
+  // ========== MUSIC CONTROLS ==========
+  const music = document.getElementById('bgMusic');
+  document.getElementById('playMusic').addEventListener('click', ()=> {
+    music.play().catch(()=>{/* ignore autoplay block */});
+  });
+  document.getElementById('pauseMusic').addEventListener('click', ()=> music.pause());
+
+  // ========== HEARTS ANIMATION ==========
+  const heartsArea = document.getElementById('heartsArea');
+  let heartsOn = true;
+  function createHeart(){
+    if(!heartsOn) return;
+    const h = document.createElement('div');
+    const size = 12 + Math.random()*28;
+    h.style.width = size + 'px';
+    h.style.height = size + 'px';
+    h.style.position = 'absolute';
+    h.style.left = (Math.random()*100) + '%';
+    h.style.bottom = '-20px';
+    h.style.background = 'radial-gradient(circle at 30% 30%, #fff,#ff9cc2)';
+    h.style.borderRadius = '30% 70% 60% 40% / 30% 30% 70% 70%';
+    h.style.transform = 'rotate(45deg)';
+    h.style.opacity = 0.95;
+    h.style.pointerEvents = 'none';
+    heartsArea.appendChild(h);
+
+    // animate
+    const rise = 4000 + Math.random()*4000;
+    h.animate([
+      { transform:`translateY(0) rotate(45deg)`, opacity:1 },
+      { transform:`translateY(-${200+Math.random()*600}px) rotate(${10-Math.random()*20}deg)`, opacity:0.05 }
+    ], { duration: rise, easing:'linear' });
+
+    // cleanup
+    setTimeout(()=> h.remove(), rise+200);
+  }
+  let heartInterval = setInterval(createHeart, 600);
+
+  document.getElementById('toggleHearts').addEventListener('click', ()=>{
+    heartsOn = !heartsOn;
+    if(heartsOn){
+      heartInterval = setInterval(createHeart, 600);
+    } else {
+      clearInterval(heartInterval);
+      // remove existing
+      document.querySelectorAll('#heartsArea > div').forEach(d=>d.remove());
+    }
+  });
+
+  // small sparkles
+  const sparklesArea = document.getElementById('sparklesArea');
+  function createSparkle(){
+    const s = document.createElement('div');
+    s.classList.add('spark');
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*100 + '%';
+    s.style.background = 'white';
+    s.style.opacity = 0.9;
+    s.style.width = (Math.random()*8+3)+'px';
+    s.style.height = s.style.width;
+    sparklesArea.appendChild(s);
+    setTimeout(()=> s.remove(), 2200);
+  }
+  setInterval(createSparkle, 420);
+
+  // ========== SURPRISE / CONFETTI ==========
+  function launchConfetti(){
+    const c = document.getElementById('confettiCanvas');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const ctx = c.getContext('2d');
+    const pieces = [];
+    for(let i=0;i<120;i++){
+      pieces.push({
+        x: Math.random()*c.width,
+        y: Math.random()*c.height - c.height,
+        r: Math.random()*8+4,
+        c: ['#ff6fa3','#ffd1e6','#fff1c6','#dfefff'][Math.floor(Math.random()*4)],
+        s: Math.random()*3+2,
+        rot: Math.random()*360
+      });
+    }
+    let t = 0;
+    function frame(){
+      ctx.clearRect(0,0,c.width,c.height);
+      t+=1;
+      for(const p of pieces){
+        p.y += p.s + Math.sin((t+p.x+p.y)/20);
+        p.x += Math.sin((t+p.y)/50);
+        p.rot += 6;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+        ctx.restore();
+      }
+      if(t<160) requestAnimationFrame(frame);
+      else ctx.clearRect(0,0,c.width,c.height);
+    }
+    frame();
+    // small audio pop
+    try{ new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play(); }catch(e){}
+  }
+
+  document.getElementById('surpriseBtn').addEventListener('click', ()=>{
+    // reveal some notes and confetti
+    notes.forEach((n,i)=> {
+      if(i%2===0)n.classList.add('revealed');
+    });
+    launchConfetti();
+  });
+
+  // ========== WRITE A NEW NOTE (prompt) ==========
+  document.getElementById('writeMsg').addEventListener('click', ()=>{
+    const t = prompt("Write a short message for Vasu (will add as a new note):");
+    if(!t) return;
+    const container = document.getElementById('notes');
+    const newNote = document.createElement('div');
+    newNote.className = 'note revealed';
+    newNote.innerHTML = `<div class="cover">Click to open 💌</div><div class="hidden">${escapeHtml(t)}</div>`;
+    container.appendChild(newNote);
+    newNote.addEventListener('click', ()=> newNote.classList.toggle('revealed'));
+  });
+
+  // ========== SAVE AS IMAGE ==========
+  document.getElementById('downloadBtn').addEventListener('click', ()=>{
+    // Use html2canvas-like approach via drawing: simple fallback to blob of the card using SVG foreignObject
+    const card = document.querySelector('.card');
+    const rect = card.getBoundingClientRect();
+    const svg = `
+      <svg xmlns='http://www.w3.org/2000/svg' width='${rect.width}' height='${rect.height}'>
+        <foreignObject width='100%' height='100%'>
+          ${new XMLSerializer().serializeToString(card)}
+        </foreignObject>
+      </svg>`;
+    const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kavya-vasu-card.svg';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // small helper
+  function escapeHtml(s){ return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+  // responsiveness: keep canvas sized
+  window.addEventListener('resize', ()=> {
+    const c=document.getElementById('confettiCanvas');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+  });
+
+  // initial tiny playful animation
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('mouseenter', ()=> b.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'}],{duration:180,fill:'forwards'}));
+    b.addEventListener('mouseleave', ()=> b.animate([{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:120,fill:'forwards'}));
+  });
+
+</script>
+</body>
+</html>
